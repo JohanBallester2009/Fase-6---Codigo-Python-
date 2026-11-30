@@ -1,0 +1,96 @@
+# Nombre: Johan Esteban Ballesteros Martinez
+# Grupo: 213022_132
+# Programa: FUNDAMENTOS DE PROGRAMACION
+# Centro: CEAD Curumani - Cesar
+
+# Matriz del menu: [Nombre del producto, Categoría, Precio base]
+menu = [
+    ["Bandeja Paisa", "Platos fuertes", 34000.0],
+    ["Sancocho de Gallina", "Platos fuertes", 28000.0],
+    ["Empanadas de Carne", "Entradas", 12000.0],
+    ["Jugo de Mango Natural", "Bebidas", 8500.0],
+    ["Limonada de Coco", "Bebidas", 11000.0],
+    ["Flan de Caramelo", "Postres", 9500.0],
+    ["Costillas BBQ", "Platos fuertes", 42000.0],
+]
+
+# Configuracion de la promocion
+CATEGORIA_PROMO = "Platos fuertes"
+UMBRAL_PRECIO = 25000.0
+PORCENTAJE_DESCUENTO = 0.15
+
+
+def calcular_precio_final(
+    precio_base: float,
+    categoria: str,
+    categoria_promo: str = CATEGORIA_PROMO,
+    umbral: float = UMBRAL_PRECIO,
+    descuento: float = PORCENTAJE_DESCUENTO,
+) -> float:
+    """
+    Se calcula el precio final de un producto del menu.
+    Y splica el descuento si pertenece a la categoria promocional y su precio base
+    supera el umbral establecido.
+    """
+    if categoria == categoria_promo and precio_base > umbral:
+        return round(precio_base * (1 - descuento), 2)
+    return round(precio_base, 2)
+
+
+def modelo_de_la_tabla(
+    matriz_menu: list[list],
+    categoria_promo: str = CATEGORIA_PROMO,
+    umbral: float = UMBRAL_PRECIO,
+    descuento: float = PORCENTAJE_DESCUENTO,
+) -> None:
+    """Muestra cada producto con su precio base y precio final en una tabla."""
+    print(
+        f"Promoción: {descuento * 100:.0f}% en '{categoria_promo}' "
+        f"con precio base > ${umbral:,.0f}\n"
+    )
+
+    ancho_prod = 24
+    ancho_base = 14
+    ancho_final = 14
+
+    borde_sup = (
+        f"┌{'─' * (ancho_prod + 2)}"
+        f"┬{'─' * (ancho_base + 2)}"
+        f"┬{'─' * (ancho_final + 2)}┐"
+    )
+    separador = (
+        f"├{'─' * (ancho_prod + 2)}"
+        f"┼{'─' * (ancho_base + 2)}"
+        f"┼{'─' * (ancho_final + 2)}┤"
+    )
+    borde_inf = (
+        f"└{'─' * (ancho_prod + 2)}"
+        f"┴{'─' * (ancho_base + 2)}"
+        f"┴{'─' * (ancho_final + 2)}┘"
+    )
+
+    print(borde_sup)
+    print(
+        f"│ {'Producto':<{ancho_prod}} │ "
+        f"{'Precio Base':>{ancho_base}} │ "
+        f"{'Precio Final':>{ancho_final}} │"
+    )
+    print(separador)
+
+    for nombre, categoria, precio_base in matriz_menu:
+        precio_final = calcular_precio_final(
+            precio_base, categoria, categoria_promo, umbral, descuento
+        )
+        base_fmt = f"${precio_base:,.0f}"
+        final_fmt = f"${precio_final:,.0f}"
+        print(
+            f"│ {nombre:<{ancho_prod}} │ "
+            f"{base_fmt:>{ancho_base}} │ "
+            f"{final_fmt:>{ancho_final}} │"
+        )
+
+    print(borde_inf)
+
+
+if __name__ == "__main__":
+    modelo_de_la_tabla(menu)
